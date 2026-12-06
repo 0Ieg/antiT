@@ -1321,15 +1321,13 @@ bool ReadBlockFromDisk(CBlock& block, const CBlockIndex* pindex, const Consensus
 
 CAmount GetBlockSubsidy(int nHeight, const Consensus::Params& consensusParams)
 {
-    int halvings = nHeight / consensusParams.nSubsidyHalvingInterval;
-    // Force block reward to zero when right shift is undefined.
-    if (halvings >= 64)
-        return 0;
+    // Премайн 72 ANTIT в 1-м блоке (разблокируются после 100 блоков созревания)
+    if (nHeight == 1) {
+        return 72 * COIN;
+    }
 
-    CAmount nSubsidy = 5000 * COIN;
-    // Subsidy is cut in half every 2,100,000 blocks which will occur approximately every 4 years.
-    nSubsidy >>= halvings;
-    return nSubsidy;
+    // Вечная линейная эмиссия: 0.0025 ANTIT за блок (400 блоков/сутки = 1 ANTIT/день)
+    return 250000;
 }
 
 bool IsInitialBlockDownload()
