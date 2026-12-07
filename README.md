@@ -104,7 +104,7 @@ git clone https://github.com/0Ieg/antiT.git
 cd antiT
 ./autogen.sh
 ./configure --without-gui --disable-tests --disable-bench
-make -j\$(nproc)
+make -j$(nproc)
 ```
 
 ---
