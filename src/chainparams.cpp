@@ -188,9 +188,9 @@ public:
         assert(consensus.hashGenesisBlock == uint256S("000d09e599147cdfc7380052c1dfe624a6d1cc1b7c0c2409836332bcfb7575b1"));
         assert(genesis.hashMerkleRoot == uint256S("bb259e71c774409dad4285b4dca05975ae0fd6fe8ee0ab92297dcd2865116784"));
 
-        // vSeeds.emplace_back("seed-raven.bitactivate.com", false);
-        // vSeeds.emplace_back("seed-raven.ravencoin.com", false);
-        // vSeeds.emplace_back("seed-raven.ravencoin.org", false);
+        vSeeds.emplace_back("ТВОЙ_IP_СЕРВЕРА", false);
+        vSeeds.emplace_back("ТВОЙ_IP_СЕРВЕРА", false);
+        vSeeds.emplace_back("ТВОЙ_IP_СЕРВЕРА", false);
 
         base58Prefixes[PUBKEY_ADDRESS] = std::vector<unsigned char>(1,23);
         base58Prefixes[SCRIPT_ADDRESS] = std::vector<unsigned char>(1,122);
