@@ -1,104 +1,114 @@
-Raven Core integration/staging tree
-=====================================
+# antiT (ANTIT)
 
-https://ravencoin.org
+**antiT (ANTIT)** is a decentralized, ASIC-resistant Proof-of-Work cryptocurrency built for fair CPU and GPU mining, predictable low-inflation supply, and long-term network sustainability.
 
-To see how to run Ravencoin, please read the respective files in [the doc folder](doc)
+---
 
+## Key Features
 
-What is Ravencoin?
-----------------
+- **ASIC-Resistant Mining (KawPoW):** Uses the memory-hard KawPoW algorithm with dynamic pseudo-random math operations, keeping mining accessible for consumer GPUs and CPUs.
+- **Scarce Fixed Supply:** Strictly capped at **1,000,000 ANTIT** with zero halving shocks and a steady, predictable emission rate of **1 ANTIT per day**.
+- **Fast Difficulty Adaptation (DGW-180):** Dark Gravity Wave recalculates mining difficulty on every single block based on the last 180 blocks, protecting the network from hashrate spikes and sudden drops.
+- **Native Asset Support:** Built on a proven UTXO codebase supporting decentralized asset creation and transfers directly on-chain.
 
-Ravencoin is an experimental digital currency that enables instant payments to
-anyone, anywhere in the world. The Ravencoin platform also lets anyone create assets (tokens) on the Ravencoin network. 
-Assets can be used for NFTs, STOs, Gift Cards, and fractional ownership of anything of value.
-Ravencoin uses peer-to-peer technology to operate
-with no central authority: managing transactions and issuing money are carried
-out collectively by the network. 
+---
 
+## Technical Specifications
 
+| Parameter | Value |
+| :--- | :--- |
+| **Coin Name** | antiT |
+| **Ticker** | `ANTIT` |
+| **Consensus Algorithm** | Proof-of-Work (`KawPoW`) |
+| **Block Time** | `216 seconds` (~400 blocks per day) |
+| **Block Reward** | `0.0025 ANTIT` (~1 ANTIT per day) |
+| **Halving** | None (constant emission until max supply) |
+| **Maximum Supply** | `1,000,000 ANTIT` |
+| **Genesis Premine** | `72 ANTIT` (0.0072% of max supply) |
+| **Address Prefix** | `A` |
+| **P2P Port** | `36072` |
+| **Difficulty Retargeting** | Dark Gravity Wave (`DGW-180`) |
 
-License
--------
+---
 
-Raven Core is released under the terms of the MIT license. See [COPYING](COPYING) for more
-information or see https://opensource.org/licenses/MIT.
+## Quick Start (Linux x64)
 
-Development Process
--------------------
+### 1. Download Prebuilt Binaries
+Download the latest release (`antit-1.0.0-linux64.tar.gz`) from the [Releases](https://github.com/0Ieg/antiT) page and extract it:
 
-The `master` branch is regularly built and tested, but is not guaranteed to be
-completely stable. [Tags](https://github.com/RavenProject/Ravencoin/tags) are created
-regularly to indicate new official, stable release versions of Raven Core.
+```bash
+mkdir -p ~/antit-node && cd ~/antit-node
+tar -xzf antit-1.0.0-linux64.tar.gz
+chmod +x ravend raven-cli
+```
 
-Active development is done in the `develop` branch. 
+### 2. Configure and Run the Node
+Create the data directory and copy the included configuration file (`raven.conf`):
 
-The contribution workflow is described in [CONTRIBUTING.md](CONTRIBUTING.md).
+```bash
+mkdir -p ~/.raven
+cp raven.conf ~/.raven/raven.conf
+```
 
-Developer IRC is inactive please join us on discord in #development. https://discord.gg/fndp4NBGct
+Make sure `~/.raven/raven.conf` contains your RPC credentials and seed node:
 
-Testing
--------
+```ini
+rpcuser=antituser
+rpcpassword=change_this_strong_password
+server=1
+listen=1
+port=36072
+addnode=195.208.113.215:36072
+```
 
-Testing and code review is the bottleneck for development; we get more pull
-requests than we can review and test on short notice. Please be patient and help out by testing
-other people's pull requests, and remember this is a security-critical project where any mistake might cost people
-lots of money.
+Start the daemon in the background:
 
-Testnet is up and running and available to use during development.
+```bash
+./ravend -daemon
+```
 
-### Automated Testing
+Check synchronization status:
 
-Developers are strongly encouraged to write [unit tests](src/test/README.md) for new code, and to
-submit new unit tests for old code. Unit tests can be compiled and run
-(assuming they weren't disabled in configure) with: `make check`. Further details on running
-and extending unit tests can be found in [/src/test/README.md](/src/test/README.md).
+```bash
+./raven-cli getblockchaininfo
+```
 
-There are also [regression and integration tests](/test), written
-in Python, that are run automatically on the build server.
-These tests can be run (if the [test dependencies](/test) are installed) with: `test/functional/test_runner.py`
+---
 
+## Wallet & Solo Mining
 
-### Manual Quality Assurance (QA) Testing
+### Generate a New Wallet & Address
+> **Security Note:** Always write down your 12-word recovery phrase on paper and keep it offline.
 
-Changes should be tested by somebody other than the developer who wrote the
-code. This is especially important for large or high-risk changes. It is useful
-to add a test plan to the pull request description if testing the changes is
-not straightforward.
+```bash
+./raven-cli getmywords
+./raven-cli getnewaddress
+```
 
+### Solo Mining (CPU)
+You can mine directly to your `A...` address using the built-in miner:
 
-About Ravencoin
-----------------
-A digital peer to peer network for the facilitation of asset transfer.
+```bash
+while true; do ./raven-cli generatetoaddress 1 YOUR_ANTIT_ADDRESS; done
+```
 
+*(For GPU mining with WildRig Multi or kawpowminer, connect via a local KawPoW Stratum proxy pointed to your running `ravend` RPC port).*
 
+---
 
-In the fictional world of Westeros, ravens are used as messengers who carry statements of truth. Ravencoin is a use case specific blockchain designed to carry statements of truth about who owns what assets. 
+## Building from Source (Ubuntu 22.04)
 
+```bash
+sudo apt-get update && sudo apt-get install -y build-essential libtool autotools-dev automake pkg-config bsdmainutils python3 libssl-dev libevent-dev libboost-all-dev libdb++-dev libminiupnpc-dev libzmq3-dev
+git clone https://github.com/0Ieg/antiT.git
+cd antiT
+./autogen.sh
+./configure --without-gui --disable-tests --disable-bench
+make -j\$(nproc)
+```
 
+---
 
-Thank you to the Bitcoin developers. 
+## License
 
-The Ravencoin project is launched based on the hard work and continuous effort of over 400 Bitcoin developers who made over 14,000 commits over the life to date of the Bitcoin project. We are eternally grateful to you for your efforts and diligence in making a secure network and for their support of free and open source software development.  The Ravencoin experiment is made on the foundation you built.
-
-
-Abstract
-----------------
-Ravencoin aims to implement a blockchain which is optimized specifically for the use case of transferring assets such as securities from one holder to another. Based on the extensive development and testing of Bitcoin, Ravencoin is built on a fork of the Bitcoin code. Key changes include a faster block reward time and a change in the number, but not weighed distribution schedule, of coins. Ravencoin is free and open source and will be issued and mined transparently with no pre-mine, developer allocation or any other similar set aside. Ravencoin is intended to prioritize user control, privacy and censorship resistance and be jurisdiction agnostic while allowing simple optional additional features for users based on need.
-
-
-
-A blockchain is a ledger showing the value of something and allowing it to be transferred to someone else. Of all the possible uses for blockchains, the reporting of who owns what is one of the core uses of the technology.  This is why the first and most successful use case for blockchain technology to date has been Bitcoin.
-
-The success of the Ethereum ERC 20 token shows the demand for tokenized assets that use another blockchain.  Tokens offer many advantages to traditional shares or other participation mechanisms such as faster transfer, possibly increased user control and censorship resistance and reduction or elimination of the need for trusted third parties.
-
-Bitcoin also has the capability of serving as the rails for tokens by using projects such as Omnilayer, RSK or Counterparty. However, neither Bitcoin nor Ethereum was specifically designed for facilitating ownership of other assets. 
-
-Ravencoin is designed to be a use case specific blockchain designed to efficiently handle one specific function: the transfer of assets from one party to another.
-
-Bitcoin is and always should be focused on its goals of being a better form of money. Bitcoin developers will unlikely prioritize improvements or features which are specifically beneficial to the facilitation of token transfers.  One goal of the Ravencoin project is to see if a use case specific blockchain and development effort can create code which can either improve existing structures like Bitcoin or provide advantages for specific use cases.
-
-In the new global economy, borders and jurisdictions will be less relevant as more assets are tradable and trade across borders is increasingly frictionless. In an age where people can move significant amounts of wealth instantly using Bitcoin, global consumers will likely demand the same efficiency for their securities and similar asset holdings.
-
-For such a global system to work it will need to be independent of regulatory jurisdictions.  This is not due to ideological belief but practicality: if the rails for blockchain asset transfer are not censorship resistance and jurisdiction agnostic, any given jurisdiction may be in conflict with another.  In legacy systems, wealth was generally confined in the jurisdiction of the holder and therefore easy to control based on the policies of that jurisdiction. Because of the global nature of blockchain technology any protocol level ability to control wealth would potentially place jurisdictions in conflict and will not be able to operate fairly.  
-
+Released under the terms of the MIT License. See [COPYING](COPYING) for more information.
