@@ -6,8 +6,8 @@
 * **Block Explorer:** `https://scan.antit.org`
 * **Official GPU Solo Pool:** `stratum+tcp://194.58.103.185:3333`
 
-* **I on VK:** `https://vk.ru/omkryukov`
-* **I on Telegram:** `https://t.me/omkryukov`
+* **Me on VK:** `https://vk.ru/omkryukov`
+* **Me on Telegram:** `https://t.me/omkryukov`
 
 ---
 
