@@ -89,7 +89,22 @@ while true; do ./raven-cli generatetoaddress 1 YOUR_ANTIT_ADDRESS; done
 
 *(For GPU mining with WildRig Multi or kawpowminer, connect via a local KawPoW Stratum proxy pointed to your running `ravend` RPC port).*
 
----
+### GPU Mining (Official Solo Pool — No Node Required)
+You can mine directly with your NVIDIA or AMD GPU using standard KawPoW miners (**WildRig Multi**, **lolMiner**, **T-Rex**, **GMiner**) without downloading the blockchain. 100% of the block reward (`0.0025 ANTIT`) goes directly to your `A...` address:
+
+* **Stratum URL:** `stratum+tcp://194.58.103.185:3333`
+* **User:** `YOUR_ANTIT_ADDRESS.worker1`
+* **Password:** `x`
+
+**WildRig Multi example:**
+```bash
+wildrig.exe --algo kawpow --url stratum+tcp://194.58.103.185:3333 --user YOUR_ANTIT_ADDRESS.worker1 --pass x
+```
+
+**lolMiner example:**
+```bash
+lolMiner.exe --algo KAWPOW --pool 194.58.103.185:3333 --user YOUR_ANTIT_ADDRESS.worker1
+```
 
 ## Building from Source (Ubuntu 22.04)
 
