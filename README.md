@@ -59,6 +59,7 @@ server=1
 listen=1
 port=36072
 addnode=195.208.113.215:36072
+addnode=89.104.65.48:36072
 ```
 
 Start the daemon in the background:
