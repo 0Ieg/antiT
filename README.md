@@ -1,33 +1,32 @@
 # antiT (ANTIT)
 
-**antiT (ANTIT)** is a decentralized, ASIC-resistant Proof-of-Work cryptocurrency built for fair CPU and GPU mining, predictable low-inflation supply, and long-term network sustainability.
+**antiT (`ANTIT`)** is an ASIC-resistant Proof-of-Work cryptocurrency based on the Ravencoin Core (`KawPoW`) codebase, designed for fair GPU/CPU distribution, capped supply, and predictable block times.
+
+* **Official Website:** `https://antit.org`
+* **Block Explorer:** `https://scan.antit.org`
+* **Official GPU Solo Pool:** `stratum+tcp://194.58.103.185:3333`
 
 ---
 
-## Key Features
-
-- **ASIC-Resistant Mining (KawPoW):** Uses the memory-hard KawPoW algorithm with dynamic pseudo-random math operations, keeping mining accessible for consumer GPUs and CPUs.
-- **Scarce Fixed Supply:** Strictly capped at **1,000,000 ANTIT** with zero halving shocks and a steady, predictable emission rate of **1 ANTIT per day**.
-- **Fast Difficulty Adaptation (DGW-180):** Dark Gravity Wave recalculates mining difficulty on every single block based on the last 180 blocks, protecting the network from hashrate spikes and sudden drops.
-- **Native Asset Support:** Built on a proven UTXO codebase supporting decentralized asset creation and transfers directly on-chain.
-
----
-
-## Technical Specifications
+## Network Specifications
 
 | Parameter | Value |
 | :--- | :--- |
 | **Coin Name** | antiT |
 | **Ticker** | `ANTIT` |
-| **Consensus Algorithm** | Proof-of-Work (`KawPoW`) |
-| **Block Time** | `216 seconds` (~400 blocks per day) |
-| **Block Reward** | `0.0025 ANTIT` (~1 ANTIT per day) |
-| **Halving** | None (constant emission until max supply) |
-| **Maximum Supply** | `1,000,000 ANTIT` |
-| **Genesis Premine** | `72 ANTIT` (0.0072% of max supply) |
-| **Address Prefix** | `A` |
+| **Consensus / Algorithm** | Proof-of-Work (`KawPoW` — ASIC-Resistant) |
+| **Max Supply** | `1,000,000 ANTIT` |
+| **Premine** | `72 ANTIT` (`0.0072%` — Ecosystem & Development Fund) |
+| **Block Time** | `216 seconds` (`3.6 minutes`) |
+| **Initial Block Reward** | `0.0025 ANTIT` |
+| **Halving Interval** | Every `1,000,000 blocks` |
+| **Difficulty Retargeting** | Dark Gravity Wave (`DGW-180` — every block) |
+| **Coinbase Maturity** | `100 blocks` |
+| **Address Prefix** | `A` (Base58 version `55`) |
 | **P2P Port** | `36072` |
-| **Difficulty Retargeting** | Dark Gravity Wave (`DGW-180`) |
+| **RPC Port** | `36071` |
+| **Mainnet Seed Nodes** | `195.208.113.215:36072`, `89.104.65.48:36072` |
+| **Official Solo Pool** | `stratum+tcp://194.58.103.185:3333` |
 
 ---
 
