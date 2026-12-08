@@ -31,26 +31,25 @@
 
 ---
 
-## Quick Start (Linux x64)
+## Quick Start (Ubuntu 22.04 x64)
 
-### 1. Download Prebuilt Binaries
-Download the latest release (`antit-1.0.0-linux64.tar.gz`) from the [Releases](https://github.com/0Ieg/antiT) page and extract it:
-
-```bash
-mkdir -p ~/antit-node && cd ~/antit-node
-tar -xzf antit-1.0.0-linux64.tar.gz
-chmod +x ravend raven-cli
-```
-
-### 2. Configure and Run the Node
-Create the data directory and copy the included configuration file (`raven.conf`):
+### One-Line Auto Install & Run
+Run this single command to install required dependencies, download the `v1.0.0` release, configure both mainnet seed nodes, and start the daemon:
 
 ```bash
-mkdir -p ~/.raven
-cp raven.conf ~/.raven/raven.conf
+curl -sL https://githubusercontent.com | bash
 ```
 
-Make sure `~/.raven/raven.conf` contains your RPC credentials and seed node:
+### Manual Installation
+1. Install runtime libraries and download `antit-1.0.0-linux64.tar.gz` from the Releases section (`https://github.com/0Ieg/antiT/releases`):
+
+```bash
+sudo apt-get update && sudo apt-get install -y libboost-system1.74.0 libboost-filesystem1.74.0 libboost-program-options1.74.0 libboost-thread1.74.0 libboost-chrono1.74.0 libevent-2.1-7 libevent-pthreads-2.1-7 libdb5.3++ libzmq5 libminiupnpc17
+mkdir -p ~/antit-node ~/.raven && cd ~/antit-node
+tar -xzf antit-1.0.0-linux64.tar.gz && chmod +x ravend raven-cli
+```
+
+2. Create `~/.raven/raven.conf` with both mainnet seed nodes:
 
 ```ini
 rpcuser=antituser
@@ -62,15 +61,10 @@ addnode=195.208.113.215:36072
 addnode=89.104.65.48:36072
 ```
 
-Start the daemon in the background:
+3. Start the daemon and check synchronization status:
 
 ```bash
 ./ravend -daemon
-```
-
-Check synchronization status:
-
-```bash
 ./raven-cli getblockchaininfo
 ```
 
