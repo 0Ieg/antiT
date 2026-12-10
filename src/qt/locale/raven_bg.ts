@@ -1601,8 +1601,8 @@ Recommended action: Fully sync your wallet before sending a transaction.
         <translation>&amp;Wallet</translation>
     </message>
     <message>
-        <source>Ravencoin Market Price</source>
-        <translation>Пазарна цена на Ravencoin</translation>
+        <source>antiT Market Price</source>
+        <translation>Пазарна цена на antiT</translation>
     </message>
     <message>
         <source>Brought to you by binance.com</source>
@@ -1987,8 +1987,8 @@ Recommended action: Fully sync your wallet before sending a transaction.
         <translation>Салдо</translation>
     </message>
     <message>
-        <source>123.456 RVN</source>
-        <translation>123.456 RVN</translation>
+        <source>123.456 ANTIT</source>
+        <translation>123.456 ANTIT</translation>
     </message>
     <message>
         <source>Copy quantity</source>
@@ -2909,7 +2909,7 @@ Recommended action: Fully sync your wallet before sending a transaction.
         <translation>Pruning blockstore...</translation>
     </message>
     <message>
-        <source>Raven Core</source>
+        <source>antiT Core</source>
         <translation>Биткойн ядро</translation>
     </message>
     <message>

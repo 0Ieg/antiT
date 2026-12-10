@@ -18,7 +18,7 @@ RavenUnits::RavenUnits(QObject *parent):
 QList<RavenUnits::Unit> RavenUnits::availableUnits()
 {
     QList<RavenUnits::Unit> unitlist;
-    unitlist.append(RVN);
+    unitlist.append(ANTIT);
     unitlist.append(mRVN);
     unitlist.append(uRVN);
     return unitlist;
@@ -28,7 +28,7 @@ bool RavenUnits::valid(int unit)
 {
     switch(unit)
     {
-    case RVN:
+    case ANTIT:
     case mRVN:
     case uRVN:
         return true;
@@ -41,7 +41,7 @@ QString RavenUnits::name(int unit)
 {
     switch(unit)
     {
-    case RVN: return QString("ANTIT");
+    case ANTIT: return QString("ANTIT");
     case mRVN: return QString("mANTIT");
     case uRVN: return QString::fromUtf8("μANTIT");
     default: return QString("???");
@@ -52,7 +52,7 @@ QString RavenUnits::description(int unit)
 {
     switch(unit)
     {
-    case RVN: return QString("antiT");
+    case ANTIT: return QString("antiT");
     case mRVN: return QString("Milli-antiT (1 / 1" THIN_SP_UTF8 "000)");
     case uRVN: return QString("Micro-antiT (1 / 1" THIN_SP_UTF8 "000" THIN_SP_UTF8 "000)");
     default: return QString("???");
@@ -63,7 +63,7 @@ qint64 RavenUnits::factor(int unit)
 {
     switch(unit)
     {
-    case RVN:  return 100000000;
+    case ANTIT:  return 100000000;
     case mRVN: return 100000;
     case uRVN: return 100;
     default:   return 100000000;
@@ -91,7 +91,7 @@ int RavenUnits::decimals(int unit)
 {
     switch(unit)
     {
-    case RVN: return 8;
+    case ANTIT: return 8;
     case mRVN: return 5;
     case uRVN: return 2;
     default: return 0;
@@ -150,7 +150,7 @@ QString RavenUnits::formatWithUnit(int unit, const CAmount& amount, bool plussig
 
 QString RavenUnits::formatWithCustomName(QString customName, const CAmount& amount, int unit, bool plussign, SeparatorStyle separators)
 {
-    return format(RVN, amount / factorAsset(MAX_ASSET_UNITS - unit), plussign, separators, unit) + QString(" ") + customName;
+    return format(ANTIT, amount / factorAsset(MAX_ASSET_UNITS - unit), plussign, separators, unit) + QString(" ") + customName;
 }
 
 QString RavenUnits::formatHtmlWithUnit(int unit, const CAmount& amount, bool plussign, SeparatorStyle separators)

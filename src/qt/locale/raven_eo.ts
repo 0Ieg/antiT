@@ -1323,7 +1323,7 @@
         <translation>Ruli fone kiel demono kaj akcepti komandojn</translation>
     </message>
     <message>
-        <source>Raven Core</source>
+        <source>antiT Core</source>
         <translation>Kerno de Bitmono</translation>
     </message>
     <message>

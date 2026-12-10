@@ -2935,7 +2935,7 @@
         <translation>HTTPサーバを開始できませんでした。詳細はデバッグログをご確認ください。</translation>
     </message>
     <message>
-        <source>Raven Core</source>
+        <source>antiT Core</source>
         <translation>Raven のコア</translation>
     </message>
     <message>

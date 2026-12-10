@@ -2892,8 +2892,8 @@ Var vänlig och försök igen.</translation>
         <translation>Kunde inte starta HTTP-server. Se avlusningsloggen för detaljer.</translation>
     </message>
     <message>
-        <source>Raven Core</source>
-        <translation>Raven Core</translation>
+        <source>antiT Core</source>
+        <translation>antiT Core</translation>
     </message>
     <message>
         <source>The %s developers</source>

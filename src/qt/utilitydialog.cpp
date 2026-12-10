@@ -38,7 +38,7 @@ HelpMessageDialog::HelpMessageDialog(QWidget *parent, bool about) :
 {
     ui->setupUi(this);
 
-    QString version = tr(PACKAGE_NAME) + " " + tr("version") + " " + QString::fromStdString(FormatFullVersion());
+    QString version = tr(PACKAGE_NAME) + " " + tr("version") + " " + QString::fromStdString("1.0.0");
     /* On x86 add a bit specifier to the version so that users can distinguish between
      * 32 and 64 bit builds. On other architectures, 32/64 bit may be more ambiguous.
      */
@@ -54,6 +54,10 @@ HelpMessageDialog::HelpMessageDialog(QWidget *parent, bool about) :
 
         /// HTML-format the license message from the core
         QString licenseInfo = QString::fromStdString(LicenseInfo());
+        licenseInfo.replace("2009-2022 Разработчики Raven Core", "2026 Разработчики antiT Core");
+        licenseInfo.replace("2009-2022 The Raven Core developers", "2026 The antiT Core developers");
+        licenseInfo.replace("https://ravencoin.org", "https://antit.org");
+        licenseInfo.replace("https://github.com", "https://github.com");
         QString licenseInfoHTML = licenseInfo;
         // Make URLs clickable
         QRegExp uri("<(.*)>", Qt::CaseSensitive, QRegExp::RegExp2);

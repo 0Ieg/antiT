@@ -613,8 +613,8 @@
         <translation>Wis</translation>
     </message>
     <message>
-        <source>123.456 RVN</source>
-        <translation>123.456 RVN</translation>
+        <source>123.456 ANTIT</source>
+        <translation>123.456 ANTIT</translation>
     </message>
     <message>
         <source>Warning: Invalid Raven address</source>
@@ -1300,8 +1300,8 @@ Aanbevolen actie: Synchroniseer uw wallet volledig vooraleer uw transactie te ve
         <translation>Uw totale saldo</translation>
     </message>
     <message>
-        <source>RVN Balances</source>
-        <translation>RVN Balance</translation>
+        <source>ANTIT Balances</source>
+        <translation>ANTIT Balance</translation>
     </message>
     <message>
         <source>Your current balance in watch-only addresses</source>
@@ -3473,8 +3473,8 @@ Aanbevolen actie: Synchroniseer uw wallet volledig vooraleer uw transactie te ve
         <translation>Niet mogelijk ok HTTP-server te starten. Zie debuglogboek voor details.</translation>
     </message>
     <message>
-        <source>Raven Core</source>
-        <translation>Raven Core</translation>
+        <source>antiT Core</source>
+        <translation>antiT Core</translation>
     </message>
     <message>
         <source>The %s developers</source>

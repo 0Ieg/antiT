@@ -809,7 +809,7 @@
         <translation>Opsionet:</translation>
     </message>
     <message>
-        <source>Raven Core</source>
+        <source>antiT Core</source>
         <translation>Berthama Raven</translation>
     </message>
     <message>

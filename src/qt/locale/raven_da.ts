@@ -1628,7 +1628,7 @@
     </message>
     <message>
         <source>Show the %1 help message to get a list with possible Raven command-line options</source>
-        <translation>Vis %1 hjælpebesked for at få en liste over mulige tilvalg for Raven kommandolinje</translation>
+        <translation>Vis %1 hjælpebesked for at få en liste over mulige tilvalg for antiT kommandolinje</translation>
     </message>
     <message>
         <source>%1 client</source>
@@ -2935,8 +2935,8 @@
         <translation>Kunne ikke starte HTTP-server. Se fejlretningslog for detaljer.</translation>
     </message>
     <message>
-        <source>Raven Core</source>
-        <translation>Raven Core</translation>
+        <source>antiT Core</source>
+        <translation>antiT Core</translation>
     </message>
     <message>
         <source>The %s developers</source>

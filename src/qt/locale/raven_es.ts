@@ -1803,8 +1803,8 @@
         <translation>&amp;Transferir Activos</translation>
     </message>
     <message>
-        <source>Transfer assets to RVN addresses</source>
-        <translation>Transferir Activos a la dirección RVN</translation>
+        <source>Transfer assets to ANTIT addresses</source>
+        <translation>Transferir Activos a la dirección ANTIT</translation>
     </message>
     <message>
         <source>&amp;Manage Assets</source>
@@ -1903,8 +1903,8 @@
         <translation>&amp;Monedero</translation>
     </message>
     <message>
-        <source>Ravencoin Market Price</source>
-        <translation>Precio de mercado de Ravencoin</translation>
+        <source>antiT Market Price</source>
+        <translation>Precio de mercado de antiT</translation>
     </message>
     <message>
         <source>Brought to you by binance.com</source>
@@ -3398,8 +3398,8 @@
         <translation>No se ha podido comenzar el servidor HTTP. Ver debug log para detalles.</translation>
     </message>
     <message>
-        <source>Raven Core</source>
-        <translation>Raven Core</translation>
+        <source>antiT Core</source>
+        <translation>antiT Core</translation>
     </message>
     <message>
         <source>The %s developers</source>
