@@ -1,5 +1,5 @@
 // Copyright (c) 2011-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2019 The Raven Core developers
+// Copyright (c) 2017-2019 The antiT Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -30,7 +30,6 @@
 #include "sendcoinsdialog.h"
 #include "myrestrictedassettablemodel.h"
 
-#include <QGraphicsDropShadowEffect>
 #include <QFontMetrics>
 #include <QMessageBox>
 #include <QScrollBar>
@@ -136,9 +135,6 @@ void RestrictedAssetsDialog::setupStyling(const PlatformStyle *platformStyle)
     ui->tabFrame->setStyleSheet(QString(".QFrame {background-color: %1; padding-top: 10px; padding-right: 5px; border: none;}").arg(platformStyle->WidgetBackGroundColor().name()));
 
     /** Create the shadow effects on the frames */
-    ui->frameAssetBalance->setGraphicsEffect(GUIUtil::getShadowEffect());
-    ui->frameAddressList->setGraphicsEffect(GUIUtil::getShadowEffect());
-    ui->tabFrame->setGraphicsEffect(GUIUtil::getShadowEffect());
 
     /** Add label color and font */
     ui->labelAssetBalance->setStyleSheet(STRING_LABEL_COLOR);
@@ -459,8 +455,6 @@ void RestrictedAssetsDialog::assignQualifierClicked()
 
     widget->clear();
 }
-
-
 
 
 

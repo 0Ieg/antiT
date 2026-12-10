@@ -1,5 +1,5 @@
 // Copyright (c) 2011-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2021 The Raven Core developers
+// Copyright (c) 2017-2021 The antiT Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 #include "sendassetsentry.h"
@@ -19,7 +19,6 @@
 #include "wallet/coincontrol.h"
 #include "assets/assets.h"
 
-#include <QGraphicsDropShadowEffect>
 #include <QApplication>
 #include <QClipboard>
 #include <validation.h>
@@ -98,7 +97,6 @@ SendAssetsEntry::SendAssetsEntry(const PlatformStyle *_platformStyle, const QStr
 
     this->setStyleSheet(QString(".SendAssetsEntry {background-color: %1; padding-top: 10px; padding-right: 30px; border: none;}").arg(platformStyle->SendEntriesBackGroundColor().name()));
 
-    this->setGraphicsEffect(GUIUtil::getShadowEffect());
 
     ui->assetBoxLabel->setStyleSheet(STRING_LABEL_COLOR);
     ui->assetBoxLabel->setFont(GUIUtil::getSubLabelFont());

@@ -49,6 +49,19 @@ SendCoinsDialog::SendCoinsDialog(const PlatformStyle *_platformStyle, QWidget *p
 {
     ui->setupUi(this);
 
+    this->setStyleSheet(
+        "QDialog { background-color: #1c1f26; color: #c0c5ce; }"
+        "QFrame#frameFee, QWidget#scrollAreaWidgetContents { background-color: #2b303b; border-radius: 8px; }"
+        "QScrollArea { background-color: transparent; border: none; }"
+        "QLabel { color: #c0c5ce; }"
+        "QCheckBox, QRadioButton { color: #c0c5ce; }"
+        "QPushButton { background-color: #1c1f26; color: #c0c5ce; border: 1px solid #3b4252; border-radius: 6px; padding: 7px 14px; font-weight: 600; }"
+        "QPushButton:hover { border-color: #489aba; color: #ffffff; }"
+        "QPushButton#sendButton { background-color: #1c1f26; border: 1px solid #489aba; color: #ffffff; padding: 8px 18px; }"
+        "QPushButton#sendButton:hover { background-color: #26323d; }"
+    );
+
+
     if (!_platformStyle->getImagesOnButtons()) {
         ui->addButton->setIcon(QIcon());
         ui->clearButton->setIcon(QIcon());
@@ -221,7 +234,6 @@ void SendCoinsDialog::setupCoinControl(const PlatformStyle *platformStyle)
     ui->widgetCoinControl->setStyleSheet(".QWidget {background-color: transparent;}");
     /** Create the shadow effects on the frames */
 
-    ui->frameCoinControl->setGraphicsEffect(GUIUtil::getShadowEffect());
 
     ui->labelCoinControlFeatures->setStyleSheet(STRING_LABEL_COLOR);
     ui->labelCoinControlFeatures->setFont(GUIUtil::getTopLabelFont());
@@ -271,7 +283,6 @@ void SendCoinsDialog::setupScrollView(const PlatformStyle *platformStyle)
 {
     /** Update the scrollview*/
     ui->scrollArea->setStyleSheet(QString(".QScrollArea{background-color: %1; border: none}").arg(platformStyle->WidgetBackGroundColor().name()));
-    ui->scrollArea->setGraphicsEffect(GUIUtil::getShadowEffect());
 
     // Add some spacing so we can see the whole card
     ui->entries->setContentsMargins(10,10,20,0);
@@ -284,7 +295,6 @@ void SendCoinsDialog::setupFeeControl(const PlatformStyle *platformStyle)
     ui->frameFee->setStyleSheet(QString(".QFrame {background-color: %1; padding-top: 10px; padding-right: 5px; border: none;}").arg(platformStyle->WidgetBackGroundColor().name()));
     /** Create the shadow effects on the frames */
 
-    ui->frameFee->setGraphicsEffect(GUIUtil::getShadowEffect());
 
     ui->labelFeeHeadline->setStyleSheet(STRING_LABEL_COLOR);
     ui->labelFeeHeadline->setFont(GUIUtil::getSubLabelFont());

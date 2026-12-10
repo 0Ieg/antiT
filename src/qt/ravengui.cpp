@@ -1,5 +1,22 @@
+#include <QRegularExpression>
+#include "transactiontablemodel.h"
+#include "walletview.h"
+#include "addresstablemodel.h"
+#include <QDir>
+#include <QFileInfo>
+#include <QInputDialog>
+#include <QLineEdit>
+#include <QListWidget>
+#include <QSpinBox>
+#include <QProcess>
+#include <QTextEdit>
+#include <QThread>
+#include <atomic>
+#include <thread>
+#include <chrono>
+#include "rpc/server.h"
 // Copyright (c) 2011-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2021 The Raven Core developers
+// Copyright (c) 2017-2021 The antiT Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -45,7 +62,6 @@
 #include <QDebug>
 #include <QtNetwork/QNetworkAccessManager>
 #include <QtNetwork/QNetworkReply>
-#include <QGraphicsDropShadowEffect>
 #include <QToolButton>
 #include <QPushButton>
 #include <QPainter>
@@ -171,7 +187,7 @@ RavenGUI::RavenGUI(const PlatformStyle *_platformStyle, const NetworkStyle *netw
         setCentralWidget(rpcConsole);
     }
 
-    /** RVN START */
+    /** ANTIT START */
     labelCurrentMarket = new QLabel();
     labelCurrentPrice = new QLabel();
     headerWidget = new QWidget();
@@ -181,7 +197,7 @@ RavenGUI::RavenGUI(const PlatformStyle *_platformStyle, const NetworkStyle *netw
     labelVersionUpdate = new QLabel();
     networkVersionManager = new QNetworkAccessManager();
     versionRequest = new QNetworkRequest();
-    /** RVN END */
+    /** ANTIT END */
 
     // Accept D&D of URIs
     setAcceptDrops(true);
@@ -240,7 +256,7 @@ RavenGUI::RavenGUI(const PlatformStyle *_platformStyle, const NetworkStyle *netw
     // Progress bar and label for blocks download
     progressBarLabel = new QLabel();
     progressBarLabel->setVisible(false);
-    progressBarLabel->setStyleSheet(QString(".QLabel { color : %1; }").arg(platformStyle->TextColor().name()));
+    progressBarLabel->setStyleSheet(".QLabel { color : #c0c5ce; }");
     progressBar = new GUIUtil::ProgressBar();
     progressBar->setAlignment(Qt::AlignCenter);
     progressBar->setVisible(false);
@@ -251,7 +267,7 @@ RavenGUI::RavenGUI(const PlatformStyle *_platformStyle, const NetworkStyle *netw
     QString curStyle = QApplication::style()->metaObject()->className();
     if(curStyle == "QWindowsStyle" || curStyle == "QWindowsXPStyle")
     {
-        progressBar->setStyleSheet("QProgressBar { background-color: #e8e8e8; border: 1px solid grey; border-radius: 7px; padding: 1px; text-align: center; } QProgressBar::chunk { background: QLinearGradient(x1: 0, y1: 0, x2: 1, y2: 0, stop: 0 #FF8000, stop: 1 orange); border-radius: 7px; margin: 0px; }");
+        progressBar->setStyleSheet("QProgressBar { background-color: #1c1f26; color: #c0c5ce; border: 1px solid #489aba; border-radius: 6px; padding: 1px; text-align: center; } QProgressBar::chunk { background-color: #a3be89; border-radius: 5px; margin: 0px; }");
     }
 
     statusBar()->addWidget(progressBarLabel);
@@ -259,7 +275,7 @@ RavenGUI::RavenGUI(const PlatformStyle *_platformStyle, const NetworkStyle *netw
     statusBar()->addPermanentWidget(frameBlocks);
 
     if(darkModeEnabled)
-        statusBar()->setStyleSheet(QString(".QStatusBar{background-color: %1; border-top: 1px solid %2;}").arg(platformStyle->TopWidgetBackGroundColor().name(), platformStyle->TextColor().name()));
+        statusBar()->setStyleSheet(".QStatusBar{background-color: #1c1f26; color: #c0c5ce; border-top: 1px solid #2b303b;}");
 
     // Install event filter to be able to catch status tip events (QEvent::StatusTip)
     this->installEventFilter(this);
@@ -365,8 +381,12 @@ void RavenGUI::createActions()
     historyAction->setShortcut(QKeySequence(Qt::ALT + Qt::Key_4));
     historyAction->setFont(font);
     tabGroup->addAction(historyAction);
+    walletsAction = new QAction(platformStyle->SingleColorIconOnOff(":/icons/key", ":/icons/key"), tr("Кошельки"), this);
+    walletsAction->setFont(font);
+    miningAction = new QAction(platformStyle->SingleColorIconOnOff(":/icons/options", ":/icons/options"), tr("Майнинг"), this);
+    miningAction->setFont(font);
 
-    /** RVN START */
+    /** ANTIT START */
     createAssetAction = new QAction(platformStyle->SingleColorIconOnOff(":/icons/asset_create_selected", ":/icons/asset_create"), tr("&Create Assets"), this);
     createAssetAction->setStatusTip(tr("Create new assets"));
     createAssetAction->setToolTip(createAssetAction->statusTip());
@@ -376,7 +396,7 @@ void RavenGUI::createActions()
     tabGroup->addAction(createAssetAction);
 
     transferAssetAction = new QAction(platformStyle->SingleColorIconOnOff(":/icons/asset_transfer_selected", ":/icons/asset_transfer"), tr("&Transfer Assets"), this);
-    transferAssetAction->setStatusTip(tr("Transfer assets to RVN addresses"));
+    transferAssetAction->setStatusTip(tr("Transfer assets to ANTIT addresses"));
     transferAssetAction->setToolTip(transferAssetAction->statusTip());
     transferAssetAction->setCheckable(true);
     transferAssetAction->setShortcut(QKeySequence(Qt::ALT + Qt::Key_6));
@@ -415,7 +435,7 @@ void RavenGUI::createActions()
     restrictedAssetAction->setFont(font);
     tabGroup->addAction(restrictedAssetAction);
 
-    /** RVN END */
+    /** ANTIT END */
 
 #ifdef ENABLE_WALLET
     // These showNormalIfMinimized are needed because Send Coins and Receive Coins
@@ -432,6 +452,8 @@ void RavenGUI::createActions()
     connect(receiveCoinsMenuAction, SIGNAL(triggered()), this, SLOT(gotoReceiveCoinsPage()));
     connect(historyAction, SIGNAL(triggered()), this, SLOT(showNormalIfMinimized()));
     connect(historyAction, SIGNAL(triggered()), this, SLOT(gotoHistoryPage()));
+    connect(walletsAction, SIGNAL(triggered()), this, SLOT(openWalletsDialog()));
+    connect(miningAction, SIGNAL(triggered()), this, SLOT(openMiningDialog()));
     connect(transferAssetAction, SIGNAL(triggered()), this, SLOT(showNormalIfMinimized()));
     connect(transferAssetAction, SIGNAL(triggered()), this, SLOT(gotoAssetsPage()));
     connect(createAssetAction, SIGNAL(triggered()), this, SLOT(showNormalIfMinimized()));
@@ -554,7 +576,7 @@ void RavenGUI::createMenuBar()
     }
     file->addAction(quitAction);
 
-    QMenu *settings = appMenuBar->addMenu(tr("&Wallet"));
+    QMenu *settings = appMenuBar->addMenu(tr("&Кошелёк"));
     if(walletFrame)
     {
         settings->addAction(encryptWalletAction);
@@ -584,13 +606,13 @@ void RavenGUI::createToolBars()
         QSettings settings;
         bool IconsOnly = settings.value("fToolbarIconsOnly", false).toBool();
 
-        /** RVN START */
+        /** ANTIT START */
         // Create the background and the vertical tool bar
         QWidget* toolbarWidget = new QWidget();
 
         QString widgetStyleSheet = ".QWidget {background-color: qlineargradient(x1: 0, y1: 0, x2: 0, y2: 1, stop: 0 %1, stop: 1 %2);}";
 
-        toolbarWidget->setStyleSheet(widgetStyleSheet.arg(platformStyle->LightBlueColor().name(), platformStyle->DarkBlueColor().name()));
+        toolbarWidget->setStyleSheet(".QWidget {background-color: #1c1f26;}");
 
         labelToolbar = new QLabel();
         labelToolbar->setContentsMargins(0,0,0,50);
@@ -604,7 +626,7 @@ void RavenGUI::createToolBars()
         }
         labelToolbar->setStyleSheet(".QLabel{background-color: transparent;}");
 
-        /** RVN END */
+        /** ANTIT END */
 
         m_toolbar = new QToolBar();
         m_toolbar->setStyle(style());
@@ -623,12 +645,11 @@ void RavenGUI::createToolBars()
         m_toolbar->addAction(sendCoinsAction);
         m_toolbar->addAction(receiveCoinsAction);
         m_toolbar->addAction(historyAction);
-        m_toolbar->addAction(createAssetAction);
-        m_toolbar->addAction(transferAssetAction);
-        m_toolbar->addAction(manageAssetAction);
-//        m_toolbar->addAction(messagingAction);
-//        m_toolbar->addAction(votingAction);
-        m_toolbar->addAction(restrictedAssetAction);
+        QWidget *spacer = new QWidget();
+        spacer->setMinimumHeight(230);
+        m_toolbar->addWidget(spacer);
+        m_toolbar->addAction(walletsAction);
+        m_toolbar->addAction(miningAction);
 
         QString openSansFontString = "font: normal 22pt \"Open Sans\";";
         QString normalString = "font: normal 22pt \"Arial\";";
@@ -640,7 +661,7 @@ void RavenGUI::createToolBars()
         stringToUse = normalString;
 #endif
 
-        /** RVN START */
+        /** ANTIT START */
         QString tbStyleSheet = ".QToolBar {background-color : transparent; border-color: transparent; }  "
                                ".QToolButton {background-color: transparent; border-color: transparent; width: 249px; color: %1; border: none;} "
                                ".QToolButton:checked {background: none; background-color: none; selection-background-color: none; color: %2; border: none; font: %4} "
@@ -666,18 +687,12 @@ void RavenGUI::createToolBars()
         ravenLabelLayout->setDirection(QBoxLayout::TopToBottom);
         ravenLabelLayout->addStretch(1);
 
-        QString mainWalletWidgetStyle = QString(".QWidget{background-color: %1}").arg(platformStyle->MainBackGroundColor().name());
+        QString mainWalletWidgetStyle = ".QWidget{background-color: #2b303b; color: #c0c5ce;} QFrame#frame, QFrame#frame_2 {background-color: #c0c5ce; color: #000000; border-radius: 8px;} QFrame#frame QLabel, QFrame#frame_2 QLabel {color: #000000;}";
         QWidget* mainWalletWidget = new QWidget();
         mainWalletWidget->setStyleSheet(mainWalletWidgetStyle);
 
         /** Create the shadow effects for the main wallet frame. Make it so it puts a shadow on the tool bar */
 #if !defined(Q_OS_MAC)
-        QGraphicsDropShadowEffect *walletFrameShadow = new QGraphicsDropShadowEffect;
-        walletFrameShadow->setBlurRadius(50);
-        walletFrameShadow->setColor(COLOR_WALLETFRAME_SHADOW);
-        walletFrameShadow->setXOffset(-8.0);
-        walletFrameShadow->setYOffset(0);
-        mainWalletWidget->setGraphicsEffect(walletFrameShadow);
 #endif
 
         QString widgetBackgroundSytleSheet = QString(".QWidget{background-color: %1}").arg(platformStyle->TopWidgetBackGroundColor().name());
@@ -685,8 +700,7 @@ void RavenGUI::createToolBars()
         // Set the headers widget options
         headerWidget->setContentsMargins(0,25,0,0);
         headerWidget->setStyleSheet(widgetBackgroundSytleSheet);
-        headerWidget->setGraphicsEffect(GUIUtil::getShadowEffect());
-        headerWidget->setFixedHeight(75);
+        headerWidget->setFixedHeight(0); headerWidget->hide();
 
         QFont currentMarketFont;
         currentMarketFont.setFamily("Open Sans");
@@ -703,7 +717,7 @@ void RavenGUI::createToolBars()
         labelCurrentMarket->setAlignment(Qt::AlignVCenter);
         labelCurrentMarket->setStyleSheet(STRING_LABEL_COLOR);
         labelCurrentMarket->setFont(currentMarketFont);
-        labelCurrentMarket->setText(tr("Ravencoin Market Price"));
+        labelCurrentMarket->hide(); labelCurrentPrice->hide(); 
 
         QString currentPriceStyleSheet = ".QLabel{color: %1;}";
         labelCurrentPrice->setContentsMargins(25,0,0,0);
@@ -722,7 +736,7 @@ void RavenGUI::createToolBars()
         comboRvnUnit->setStyleSheet(STRING_LABEL_COLOR);
         comboRvnUnit->setFont(currentMarketFont);
 
-        labelVersionUpdate->setText("<a href=\"https://github.com/RavenProject/Ravencoin/releases\">New Wallet Version Available</a>");
+        labelVersionUpdate->setText("<a href=\"https://github.com/RavenProject/antiT/releases\">New Wallet Version Available</a>");
         labelVersionUpdate->setTextFormat(Qt::RichText);
         labelVersionUpdate->setTextInteractionFlags(Qt::TextBrowserInteraction);
         labelVersionUpdate->setOpenExternalLinks(true);
@@ -813,9 +827,9 @@ void RavenGUI::createToolBars()
         connect(pricingTimer, SIGNAL(timeout()), this, SLOT(getPriceInfo()));
         pricingTimer->start(10000);
         getPriceInfo();
-        /** RVN END */
+        /** ANTIT END */
 
-        // Get the latest Ravencoin release and let the user know if they are using the latest version
+        // Get the latest antiT release and let the user know if they are using the latest version
         // Network request code for the header widget
         QObject::connect(networkVersionManager, &QNetworkAccessManager::finished,
                          this, [=](QNetworkReply *reply) {
@@ -885,10 +899,10 @@ void RavenGUI::createToolBars()
                            if (fNewSoftwareFound) {
                                labelVersionUpdate->setToolTip(QString::fromStdString(strprintf("Currently running: %s\nLatest version: %s", FormatFullVersion(),
                                                                                                latestVersion)));
-                               labelVersionUpdate->show();
+                               labelVersionUpdate->hide();
 
                                // Only display the message on startup to the user around 1/2 of the time
-                               if (GetRandInt(2) == 1) {
+                               if (false) {
                                    bool fRet = uiInterface.ThreadSafeQuestion(
                                            strprintf("\nCurrently running: %s\nLatest version: %s", FormatFullVersion(),
                                                      latestVersion) + "\n\nWould you like to visit the releases page?",
@@ -896,7 +910,7 @@ void RavenGUI::createToolBars()
                                            "New Wallet Version Found",
                                            CClientUIInterface::MSG_VERSION | CClientUIInterface::BTN_NO);
                                    if (fRet) {
-                                       QString link = "https://github.com/RavenProject/Ravencoin/releases";
+                                       QString link = "https://github.com/RavenProject/antiT/releases";
                                        QDesktopServices::openUrl(QUrl(link));
                                    }
                                }
@@ -1041,14 +1055,14 @@ void RavenGUI::setWalletActionsEnabled(bool enabled)
     usedReceivingAddressesAction->setEnabled(enabled);
     openAction->setEnabled(enabled);
 
-    /** RVN START */
+    /** ANTIT START */
     transferAssetAction->setEnabled(false);
     createAssetAction->setEnabled(false);
     manageAssetAction->setEnabled(false);
     messagingAction->setEnabled(false);
     votingAction->setEnabled(false);
     restrictedAssetAction->setEnabled(false);
-    /** RVN END */
+    /** ANTIT END */
 }
 
 void RavenGUI::createTrayIcon(const NetworkStyle *networkStyle)
@@ -1199,7 +1213,7 @@ void RavenGUI::gotoVerifyMessageTab(QString addr)
     if (walletFrame) walletFrame->gotoVerifyMessageTab(addr);
 }
 
-/** RVN START */
+/** ANTIT START */
 void RavenGUI::gotoAssetsPage()
 {
     transferAssetAction->setChecked(true);
@@ -1223,7 +1237,7 @@ void RavenGUI::gotoRestrictedAssetsPage()
     restrictedAssetAction->setChecked(true);
     if (walletFrame) walletFrame->gotoRestrictedAssetsPage();
 };
-/** RVN END */
+/** ANTIT END */
 #endif // ENABLE_WALLET
 
 void RavenGUI::updateNetworkState()
@@ -1510,7 +1524,7 @@ void RavenGUI::incomingTransaction(const QString& date, int unit, const CAmount&
         msg += tr("Label: %1\n").arg(label);
     else if (!address.isEmpty())
         msg += tr("Address: %1\n").arg(address);
-    message((amount)<0 ? tr("Sent transaction") : tr("Incoming transaction"),
+    message((amount)<0 ? tr("Sent transaction") : tr("antiT Core — Входящая транзакция"),
              msg, CClientUIInterface::MSG_INFORMATION);
 }
 
@@ -1519,7 +1533,7 @@ void RavenGUI::checkAssets()
     // Check that status of RIP2 and activate the assets icon if it is active
     if(AreAssetsDeployed()) {
         transferAssetAction->setDisabled(false);
-        transferAssetAction->setToolTip(tr("Transfer assets to RVN addresses"));
+        transferAssetAction->setToolTip(tr("Transfer assets to ANTIT addresses"));
         createAssetAction->setDisabled(false);
         createAssetAction->setToolTip(tr("Create new assets"));
         manageAssetAction->setDisabled(false);
@@ -1893,6 +1907,153 @@ void RavenGUI::mnemonic()
 
 void RavenGUI::getLatestVersion()
 {
-    versionRequest->setUrl(QUrl("https://api.github.com/repos/RavenProject/Ravencoin/releases"));
+    versionRequest->setUrl(QUrl("https://api.github.com/repos/RavenProject/antiT/releases"));
     networkVersionManager->get(*versionRequest);
+}
+
+void RavenGUI::openWalletsDialog()
+{
+    QDialog dlg(this);
+    dlg.setWindowTitle(tr("Управление кошельками antiT"));
+    dlg.setMinimumWidth(440);
+    dlg.setStyleSheet("QDialog { background-color: #2b303b; color: #c0c5ce; } QLabel { color: #c0c5ce; } QListWidget { background-color: #1c1f26; color: #c0c5ce; border: 1px solid #489aba; padding: 6px; font-size: 14px; } QPushButton { background-color: #1c1f26; color: #c0c5ce; border: 1px solid #489aba; padding: 7px 14px; border-radius: 4px; } QPushButton:hover { color: #489aba; }");
+    QVBoxLayout *lay = new QVBoxLayout(&dlg);
+    QString cw = QString::fromStdString(gArgs.GetArg("-wallet", "wallet.dat"));
+    lay->addWidget(new QLabel(tr("Активный файл: %1").arg(cw)));
+    QListWidget *list = new QListWidget(&dlg);
+    QDir d(QString::fromStdString(GetDataDir().string()));
+    for (const QFileInfo &fi : d.entryInfoList(QStringList() << "*.dat", QDir::Files))
+        if (fi.fileName() != "peers.dat" && fi.fileName() != "banlist.dat" && fi.fileName() != "fee_estimates.dat" && fi.fileName() != "mempool.dat")
+            list->addItem(fi.fileName());
+    lay->addWidget(list);
+    QHBoxLayout *btns = new QHBoxLayout();
+    QPushButton *b1 = new QPushButton(tr("Переключиться"));
+    QPushButton *b2 = new QPushButton(tr("Создать новый"));
+    QPushButton *b3 = new QPushButton(tr("Закрыть"));
+    btns->addWidget(b1); btns->addWidget(b2); btns->addWidget(b3); lay->addLayout(btns);
+    auto rst = [&](const QString &w) {
+        QStringList a = QApplication::arguments(); a.removeFirst(); QStringList c;
+        for (const QString &s : a) if (!s.startsWith("-wallet=")) c << s;
+        c << ("-wallet=" + w);
+        QProcess::startDetached(QApplication::applicationFilePath(), c); QApplication::quit();
+    };
+    connect(b1, &QPushButton::clicked, [&]() { if (list->currentItem()) rst(list->currentItem()->text()); });
+    connect(b2, &QPushButton::clicked, [&]() {
+        bool ok = false;
+        QString n = QInputDialog::getText(&dlg, tr("Новый кошелёк"), tr("Имя файла (wallet2.dat):"), QLineEdit::Normal, "wallet2.dat", &ok);
+        if (ok && !n.trimmed().isEmpty()) { QString f = n.trimmed(); if (!f.endsWith(".dat")) f += ".dat"; rst(f); }
+    });
+    connect(b3, &QPushButton::clicked, &dlg, &QDialog::reject);
+    dlg.exec();
+}
+
+
+void RavenGUI::openMiningDialog()
+{
+    QDialog dlg(this);
+    dlg.setWindowTitle(tr("Майнинг antiT (CPU / GPU)"));
+    dlg.setMinimumWidth(640);
+    dlg.setStyleSheet("QDialog { background-color: #2b303b; color: #c0c5ce; } QLabel { color: #c0c5ce; } QLineEdit, QSpinBox, QTextEdit { background-color: #1c1f26; color: #c0c5ce; border: 1px solid #489aba; padding: 6px; border-radius: 4px; } QPushButton { background-color: #1c1f26; color: #c0c5ce; border: 1px solid #489aba; padding: 7px 14px; border-radius: 4px; } QPushButton:hover { color: #489aba; } QPushButton:disabled { color: #5c6370; border-color: #3b4252; }");
+    QVBoxLayout *lay = new QVBoxLayout(&dlg);
+    int maxC = std::max(1, QThread::idealThreadCount());
+    lay->addWidget(new QLabel(tr("1. Адрес для получения награды (ANTIT):")));
+    QLineEdit *ae = new QLineEdit(&dlg);
+    if (walletFrame && walletFrame->currentWalletView() && walletFrame->currentWalletView()->walletModel) {
+        WalletModel *wm = walletFrame->currentWalletView()->walletModel;
+        QRegularExpression rx("\\b(A[1-9A-HJ-NP-Za-km-z]{33})\\b");
+        TransactionTableModel *ttm = wm->getTransactionTableModel();
+        if (ttm) {
+            for (int row = ttm->rowCount(QModelIndex()) - 1; row >= 0; --row) {
+                QString s1 = ttm->data(ttm->index(row, TransactionTableModel::ToAddress, QModelIndex()), Qt::DisplayRole).toString();
+                QString s2 = ttm->data(ttm->index(row, TransactionTableModel::ToAddress, QModelIndex()), Qt::ToolTipRole).toString();
+                QRegularExpressionMatch m = rx.match(s1 + " " + s2);
+                if (m.hasMatch()) {
+                    ae->setText(m.captured(1));
+                    break;
+                }
+            }
+        }
+        if (ae->text().isEmpty() && wm->getAddressTableModel()) {
+            AddressTableModel *atm = wm->getAddressTableModel();
+            for (int row = 0; row < atm->rowCount(QModelIndex()); ++row) {
+                QString type = atm->data(atm->index(row, 0, QModelIndex()), AddressTableModel::TypeRole).toString();
+                QString addr = atm->data(atm->index(row, AddressTableModel::Address, QModelIndex()), Qt::EditRole).toString();
+                if (type == AddressTableModel::Receive && !addr.isEmpty()) {
+                    ae->setText(addr);
+                    break;
+                }
+            }
+        }
+    }
+    lay->addWidget(ae);
+    lay->addWidget(new QLabel(tr("2. Майнинг на процессоре (CPU):")));
+    QHBoxLayout *cr = new QHBoxLayout();
+    cr->addWidget(new QLabel(tr("Потоков (макс. %1):").arg(maxC)));
+    QSpinBox *sp = new QSpinBox(&dlg);
+    sp->setRange(1, maxC); sp->setValue(std::max(1, maxC - 1));
+    cr->addWidget(sp);
+    QPushButton *bs1 = new QPushButton(tr("Запустить CPU"));
+    QPushButton *bs2 = new QPushButton(tr("Остановить"));
+    cr->addWidget(bs1); cr->addWidget(bs2); lay->addLayout(cr);
+    QLabel *st = new QLabel(tr("Статус: готов к работе"));
+    st->setStyleSheet("color: #a3be89;"); lay->addWidget(st);
+    lay->addWidget(new QLabel(tr("3. Майнинг на видеокарте (GPU — KawPoW):")));
+    QTextEdit *gc = new QTextEdit(&dlg);
+    gc->setReadOnly(true); gc->setMinimumHeight(85); gc->setMaximumHeight(95);
+    auto upg = [&]() { QString a = ae->text().trimmed().isEmpty() ? "VASH_ADRES_A" : ae->text().trimmed(); gc->setPlainText(QString("SRBMiner-MULTI.exe --algorithm kawpow --pool 194.58.103.185:3333 --wallet %1.gpu --password x").arg(a)); };
+    upg(); connect(ae, &QLineEdit::textChanged, upg); lay->addWidget(gc);
+    QHBoxLayout *gb = new QHBoxLayout();
+    QPushButton *bb = new QPushButton(tr("Создать start_gpu_mining.bat"));
+    QPushButton *bc = new QPushButton(tr("Закрыть"));
+    gb->addWidget(bb); gb->addWidget(bc); lay->addLayout(gb);
+
+    static std::atomic<bool> ma(false);
+    static int activeThreads = 0;
+
+    if (ma.load()) {
+        st->setText(tr("Статус: майнинг запущен на %1 потоках CPU...").arg(activeThreads));
+        bs1->setEnabled(false);
+        sp->setEnabled(false);
+    } else {
+        bs2->setEnabled(false);
+    }
+
+    connect(bs1, &QPushButton::clicked, [&]() {
+        if (ma.load()) return;
+        QString a = ae->text().trimmed();
+        if (a.isEmpty()) { st->setText(tr("Ошибка: укажите адрес A...")); return; }
+        int n = sp->value();
+        activeThreads = n;
+        ma.store(true);
+        bs1->setEnabled(false);
+        sp->setEnabled(false);
+        bs2->setEnabled(true);
+        st->setText(tr("Статус: майнинг запущен на %1 потоках CPU...").arg(n));
+        std::string sa = a.toStdString();
+        for (int i = 0; i < n; ++i) {
+            std::thread([sa]() {
+                while (ma.load()) {
+                    try {
+                        JSONRPCRequest r; r.strMethod = "generatetoaddress";
+                        UniValue p(UniValue::VARR); p.push_back(1); p.push_back(sa); p.push_back(15000);
+                        r.params = p; tableRPC.execute(r);
+                    } catch (...) { std::this_thread::sleep_for(std::chrono::milliseconds(500)); }
+                }
+            }).detach();
+        }
+    });
+    connect(bs2, &QPushButton::clicked, [&]() {
+        ma.store(false);
+        activeThreads = 0;
+        bs1->setEnabled(true);
+        sp->setEnabled(true);
+        bs2->setEnabled(false);
+        st->setText(tr("Статус: остановлен"));
+    });
+    connect(bb, &QPushButton::clicked, [&]() {
+        QString bp = QApplication::applicationDirPath() + "/start_gpu_mining.bat";
+        QFile f(bp); if (f.open(QIODevice::WriteOnly | QIODevice::Text)) { f.write(("@echo off\r\n" + gc->toPlainText() + "\r\npause\r\n").toUtf8()); f.close(); st->setText(tr("Создан: %1").arg(bp)); }
+    });
+    connect(bc, &QPushButton::clicked, &dlg, &QDialog::reject);
+    dlg.exec();
 }

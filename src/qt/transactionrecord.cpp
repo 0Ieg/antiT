@@ -1,5 +1,5 @@
 // Copyright (c) 2011-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2020 The Raven Core developers
+// Copyright (c) 2017-2020 The antiT Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -42,10 +42,10 @@ QList<TransactionRecord> TransactionRecord::decomposeTransaction(const CWallet *
     std::map<std::string, std::string> mapValue = wtx.mapValue;
 
     
-    /** RVN START */
+    /** ANTIT START */
     if(isSwapTransaction(wallet, wtx, parts, nCredit, nDebit, nNet))
         return parts;
-    /** RVN END */
+    /** ANTIT END */
     if (nNet > 0 || wtx.IsCoinBase())
     {
         //
@@ -56,10 +56,10 @@ QList<TransactionRecord> TransactionRecord::decomposeTransaction(const CWallet *
             const CTxOut& txout = wtx.tx->vout[i];
             isminetype mine = wallet->IsMine(txout);
 
-            /** RVN START */
+            /** ANTIT START */
             if (txout.scriptPubKey.IsAssetScript() || txout.scriptPubKey.IsNullAssetTxDataScript() || txout.scriptPubKey.IsNullGlobalRestrictionAssetTxDataScript())
                 continue;
-            /** RVN END */
+            /** ANTIT END */
 
             if(mine)
             {
@@ -104,10 +104,10 @@ QList<TransactionRecord> TransactionRecord::decomposeTransaction(const CWallet *
         isminetype fAllToMe = ISMINE_SPENDABLE;
         for (const CTxOut& txout : wtx.tx->vout)
         {
-            /** RVN START */
+            /** ANTIT START */
             if (txout.scriptPubKey.IsAssetScript() || txout.scriptPubKey.IsNullAssetTxDataScript() || txout.scriptPubKey.IsNullGlobalRestrictionAssetTxDataScript())
                 continue;
-            /** RVN END */
+            /** ANTIT END */
 
             isminetype mine = wallet->IsMine(txout);
             if(mine & ISMINE_WATCH_ONLY) involvesWatchAddress = true;
@@ -134,10 +134,10 @@ QList<TransactionRecord> TransactionRecord::decomposeTransaction(const CWallet *
             {
                 const CTxOut& txout = wtx.tx->vout[nOut];
 
-                /** RVN START */
+                /** ANTIT START */
                 if (txout.scriptPubKey.IsAssetScript())
                     continue;
-                /** RVN END */
+                /** ANTIT END */
 
                 TransactionRecord sub(hash, nTime);
                 sub.idx = nOut;
@@ -183,7 +183,7 @@ QList<TransactionRecord> TransactionRecord::decomposeTransaction(const CWallet *
             //
 
 
-            /** RVN START */
+            /** ANTIT START */
             // We will only show mixed debit transactions that are nNet < 0 or if they are nNet == 0 and
             // they do not contain assets. This is so the list of transaction doesn't add 0 amount transactions to the
             // list.
@@ -203,12 +203,12 @@ QList<TransactionRecord> TransactionRecord::decomposeTransaction(const CWallet *
                 parts.append(TransactionRecord(hash, nTime, TransactionRecord::Other, "", nNet, 0));
                 parts.last().involvesWatchAddress = involvesWatchAddress;
             }
-            /** RVN END */
+            /** ANTIT END */
         }
     }
 
 
-    /** RVN START */
+    /** ANTIT START */
     if (AreAssetsDeployed()) {
         CAmount nFee;
         std::string strSentAccount;
@@ -305,7 +305,7 @@ QList<TransactionRecord> TransactionRecord::decomposeTransaction(const CWallet *
             }
         }
     }
-    /** RVN END */
+    /** ANTIT END */
 
     return parts;
 }
@@ -381,7 +381,7 @@ bool TransactionRecord::isSwapTransaction(const CWallet *wallet, const CWalletTx
                 {
                     if(wallet->IsMine(txout))
                     {
-                        //If we sent assets, we need to see if we were sent assets or RVN in return
+                        //If we sent assets, we need to see if we were sent assets or ANTIT in return
                         if(txout.scriptPubKey.IsAssetScript())
                         {
                             if(fSentAssets) { //Check to skip asset change by name
@@ -396,7 +396,7 @@ bool TransactionRecord::isSwapTransaction(const CWallet *wallet, const CWalletTx
                             myReceievedOutput = txout;
                             break;
                         }
-                        else //We got RVN
+                        else //We got ANTIT
                         {
                             if(fSentAssets) { //If we sent assets, this is ours. but we need to adjust for change.
                                 myReceievedOutput = txout;

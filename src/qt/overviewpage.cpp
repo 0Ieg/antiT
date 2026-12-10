@@ -1,5 +1,5 @@
 // Copyright (c) 2011-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2021 The Raven Core developers
+// Copyright (c) 2017-2021 The antiT Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -33,7 +33,6 @@
 #include <QDebug>
 #include <QTimer>
 #include <QPainterPath>
-#include <QGraphicsDropShadowEffect>
 #include <QScrollBar>
 #include <QUrl>
 
@@ -90,7 +89,7 @@ public:
             amountText = QString("[") + amountText + QString("]");
         }
 
-        painter->setFont(GUIUtil::getSubLabelFont());
+        painter->setFont(QFont("Segoe UI", 12, QFont::DemiBold));
         // Concatenate the strings if needed before painting
         #ifndef QTversionPreFiveEleven
     		GUIUtil::concatenate(painter, address, painter->fontMetrics().horizontalAdvance(amountText), addressRect.left(), addressRect.right());
@@ -317,6 +316,7 @@ OverviewPage::OverviewPage(const PlatformStyle *platformStyle, QWidget *parent) 
     assetdelegate(new AssetViewDelegate(platformStyle, this))
 {
     ui->setupUi(this);
+    ui->frame->setSizePolicy(QSizePolicy::Maximum, QSizePolicy::Preferred);
 
     // use a SingleColorIcon for the "out of sync warning" icon
     QIcon icon = platformStyle->SingleColorIcon(":/icons/warning");
@@ -358,24 +358,31 @@ OverviewPage::OverviewPage(const PlatformStyle *platformStyle, QWidget *parent) 
 
     /** Set the overview page background colors, and the frames colors and padding */
     ui->assetFrame->setStyleSheet(QString(".QFrame {background-color: %1; padding-top: 10px; padding-right: 5px;}").arg(platformStyle->WidgetBackGroundColor().name()));
-    ui->frame->setStyleSheet(QString(".QFrame {background-color: %1; padding-bottom: 10px; padding-right: 5px;}").arg(platformStyle->WidgetBackGroundColor().name()));
-    ui->frame_2->setStyleSheet(QString(".QFrame {background-color: %1; padding-left: 5px;}").arg(platformStyle->WidgetBackGroundColor().name()));
+    ui->frame->setStyleSheet(QString(".QFrame {background-color: %1; padding: 12px;}").arg(platformStyle->WidgetBackGroundColor().name()));
+    ui->frame_2->setStyleSheet(QString(".QFrame {background-color: %1; padding: 12px;}").arg(platformStyle->WidgetBackGroundColor().name()));
 
     /** Create the shadow effects on the frames */
-    ui->assetFrame->setGraphicsEffect(GUIUtil::getShadowEffect());
-    ui->frame->setGraphicsEffect(GUIUtil::getShadowEffect());
-    ui->frame_2->setGraphicsEffect(GUIUtil::getShadowEffect());
 
     /** Update the labels colors */
     ui->assetBalanceLabel->setStyleSheet(STRING_LABEL_COLOR);
-    ui->rvnBalancesLabel->setStyleSheet(STRING_LABEL_COLOR);
-    ui->labelBalanceText->setStyleSheet(STRING_LABEL_COLOR);
-    ui->labelPendingText->setStyleSheet(STRING_LABEL_COLOR);
-    ui->labelImmatureText->setStyleSheet(STRING_LABEL_COLOR);
-    ui->labelTotalText->setStyleSheet(STRING_LABEL_COLOR);
-    ui->labelSpendable->setStyleSheet(STRING_LABEL_COLOR);
-    ui->labelWatchonly->setStyleSheet(STRING_LABEL_COLOR);
-    ui->recentTransactionsLabel->setStyleSheet(STRING_LABEL_COLOR);
+    ui->rvnBalancesLabel->setStyleSheet("background-color: #1c1f26; color: #c0c5ce; font-weight: 600; letter-spacing: 1px; border-radius: 6px; padding: 8px 12px;"); ui->rvnBalancesLabel->setAlignment(Qt::AlignCenter);
+    ui->labelBalanceText->setStyleSheet("color: #1c1f26;");
+    ui->labelPendingText->setStyleSheet("color: #1c1f26;");
+    ui->labelImmatureText->setStyleSheet("color: #1c1f26;");
+    ui->labelTotalText->setStyleSheet("color: #1c1f26;");
+    ui->labelSpendable->setStyleSheet("color: #1c1f26;");
+    ui->labelWatchonly->setStyleSheet("color: #1c1f26;");
+    ui->recentTransactionsLabel->setStyleSheet("background-color: #1c1f26; color: #c0c5ce; font-weight: 600; letter-spacing: 1px; border-radius: 6px; padding: 8px 12px;"); ui->recentTransactionsLabel->setAlignment(Qt::AlignCenter);
+
+    if (ui->recentTransactionsLabel->parentWidget() && ui->horizontalLayout_2) {
+        QLayout *hl = ui->horizontalLayout_2;
+        for (int i = hl->count() - 1; i >= 0; --i) {
+            if (hl->itemAt(i)->spacerItem()) delete hl->takeAt(i);
+        }
+    }
+    if (ui->frame->layout()) { ui->frame->layout()->setContentsMargins(12, 12, 12, 12); ui->frame->layout()->setSpacing(10); }
+    if (ui->frame_2->layout()) { ui->frame_2->layout()->setContentsMargins(12, 12, 12, 12); ui->frame_2->layout()->setSpacing(10); }
+
 
     /** Update the labels font */
     ui->rvnBalancesLabel->setFont(GUIUtil::getTopLabelFont());
@@ -383,20 +390,20 @@ OverviewPage::OverviewPage(const PlatformStyle *platformStyle, QWidget *parent) 
     ui->recentTransactionsLabel->setFont(GUIUtil::getTopLabelFont());
 
     /** Update the sub labels font */
-    ui->labelBalanceText->setFont(GUIUtil::getSubLabelFont());
-    ui->labelPendingText->setFont(GUIUtil::getSubLabelFont());
-    ui->labelImmatureText->setFont(GUIUtil::getSubLabelFont());
-    ui->labelSpendable->setFont(GUIUtil::getSubLabelFont());
-    ui->labelWatchonly->setFont(GUIUtil::getSubLabelFont());
-    ui->labelBalance->setFont(GUIUtil::getSubLabelFont());
-    ui->labelUnconfirmed->setFont(GUIUtil::getSubLabelFont());
-    ui->labelImmature->setFont(GUIUtil::getSubLabelFont());
-    ui->labelWatchAvailable->setFont(GUIUtil::getSubLabelFont());
-    ui->labelWatchPending->setFont(GUIUtil::getSubLabelFont());
-    ui->labelWatchImmature->setFont(GUIUtil::getSubLabelFont());
-    ui->labelTotalText->setFont(GUIUtil::getSubLabelFont());
-    ui->labelTotal->setFont(GUIUtil::getTopLabelFontBolded());
-    ui->labelWatchTotal->setFont(GUIUtil::getTopLabelFontBolded());
+    ui->labelBalanceText->setFont(QFont("Segoe UI", 12, QFont::DemiBold));
+    ui->labelPendingText->setFont(QFont("Segoe UI", 12, QFont::DemiBold));
+    ui->labelImmatureText->setFont(QFont("Segoe UI", 12, QFont::DemiBold));
+    ui->labelSpendable->setFont(QFont("Segoe UI", 12, QFont::DemiBold));
+    ui->labelWatchonly->setFont(QFont("Segoe UI", 12, QFont::DemiBold));
+    ui->labelBalance->setFont(QFont("Segoe UI", 12, QFont::DemiBold));
+    ui->labelUnconfirmed->setFont(QFont("Segoe UI", 12, QFont::DemiBold));
+    ui->labelImmature->setFont(QFont("Segoe UI", 12, QFont::DemiBold));
+    ui->labelWatchAvailable->setFont(QFont("Segoe UI", 12, QFont::DemiBold));
+    ui->labelWatchPending->setFont(QFont("Segoe UI", 12, QFont::DemiBold));
+    ui->labelWatchImmature->setFont(QFont("Segoe UI", 12, QFont::DemiBold));
+    ui->labelTotalText->setFont(QFont("Segoe UI", 12, QFont::DemiBold));
+    ui->labelTotal->setFont(QFont("Segoe UI", 14, QFont::Bold));
+    ui->labelWatchTotal->setFont(QFont("Segoe UI", 14, QFont::Bold));
 
     /** Create the search bar for assets */
     ui->assetSearch->setAttribute(Qt::WA_MacShowFocusRect, 0);
@@ -693,7 +700,7 @@ void OverviewPage::showAssets()
         ui->assetBalanceLabel->hide();
         ui->labelAssetStatus->hide();
 
-        // This keeps the RVN balance grid from expanding and looking terrible when asset balance is hidden
+        // This keeps the ANTIT balance grid from expanding and looking terrible when asset balance is hidden
         ui->assetVerticalSpaceWidget->show();
         ui->assetVerticalSpaceWidget2->show();
     }

@@ -27,6 +27,17 @@ SendCoinsEntry::SendCoinsEntry(const PlatformStyle *_platformStyle, QWidget *par
 {
     ui->setupUi(this);
 
+    this->setStyleSheet(
+        "QWidget#SendCoinsEntry, QFrame#SendCoins { background-color: #2b303b; border-radius: 8px; padding: 8px; }"
+        "QLabel { color: #c0c5ce; font-weight: 500; }"
+        "QCheckBox { color: #c0c5ce; }"
+        "QLineEdit, QAbstractSpinBox, QComboBox { background-color: #c0c5ce; color: #1c1f26; border: 1px solid #3b4252; border-radius: 6px; padding: 6px 10px; selection-background-color: #489aba; }"
+        "QLineEdit:focus, QAbstractSpinBox:focus, QComboBox:focus { border: 1px solid #489aba; }"
+        "QToolButton { background-color: #1c1f26; border: 1px solid #3b4252; border-radius: 5px; padding: 4px; }"
+        "QToolButton:hover { border-color: #489aba; }"
+    );
+
+
     ui->addressBookButton->setIcon(platformStyle->SingleColorIcon(":/icons/address-book"));
     ui->pasteButton->setIcon(platformStyle->SingleColorIcon(":/icons/editpaste"));
     ui->deleteButton->setIcon(platformStyle->SingleColorIcon(":/icons/remove"));
@@ -55,7 +66,6 @@ SendCoinsEntry::SendCoinsEntry(const PlatformStyle *_platformStyle, QWidget *par
 
     this->setStyleSheet(QString(".SendCoinsEntry {background-color: %1; padding-top: 10px; padding-right: 30px; border: none;}").arg(platformStyle->SendEntriesBackGroundColor().name()));
 
-    this->setGraphicsEffect(GUIUtil::getShadowEffect());
 
     ui->payToLabel->setStyleSheet(STRING_LABEL_COLOR);
     ui->payToLabel->setFont(GUIUtil::getSubLabelFont());

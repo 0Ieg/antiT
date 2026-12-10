@@ -1,5 +1,5 @@
 // Copyright (c) 2011-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2021 The Raven Core developers
+// Copyright (c) 2017-2021 The antiT Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -23,7 +23,6 @@
 #include <QMessageBox>
 #include <QScrollBar>
 #include <QTextDocument>
-#include <QGraphicsDropShadowEffect>
 
 ReceiveCoinsDialog::ReceiveCoinsDialog(const PlatformStyle *_platformStyle, QWidget *parent) :
     QDialog(parent),
@@ -131,7 +130,6 @@ void ReceiveCoinsDialog::setupRequestFrame(const PlatformStyle *platformStyle)
     ui->frame2->setStyleSheet(QString(".QFrame {background-color: %1; border: none;}").arg(platformStyle->WidgetBackGroundColor().name()));
     /** Create the shadow effects on the frames */
 
-    ui->frame2->setGraphicsEffect(GUIUtil::getShadowEffect());
 
     ui->label_5->setStyleSheet(STRING_LABEL_COLOR);
 
@@ -170,7 +168,6 @@ void ReceiveCoinsDialog::setupHistoryFrame(const PlatformStyle *platformStyle)
     ui->frame->setStyleSheet(QString(".QFrame {background-color: %1; border: none;}").arg(platformStyle->WidgetBackGroundColor().name()));
     /** Create the shadow effects on the frames */
 
-    ui->frame->setGraphicsEffect(GUIUtil::getShadowEffect());
 
     ui->label_6->setStyleSheet(STRING_LABEL_COLOR);
 

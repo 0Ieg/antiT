@@ -1,5 +1,5 @@
 // Copyright (c) 2011-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2021 The Raven Core developers
+// Copyright (c) 2017-2021 The antiT Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -28,7 +28,6 @@ class QFont;
 class QLineEdit;
 class QUrl;
 class QWidget;
-class QGraphicsDropShadowEffect;
 QT_END_NAMESPACE
 
 /** Utility functions used by the Raven Qt UI.
@@ -44,7 +43,6 @@ namespace GUIUtil
     QFont getTopLabelFontBolded();
     QFont getTopLabelFont(int weight, int pxsize);
 
-    QGraphicsDropShadowEffect* getShadowEffect();
 
     // Create human-readable string from date
     QString dateTimeStr(const QDateTime &datetime);

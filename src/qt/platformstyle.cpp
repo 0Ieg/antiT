@@ -1,5 +1,5 @@
 // Copyright (c) 2015-2016 The Bitcoin Core developers
-// Copyright (c) 2017-2021 The Raven Core developers
+// Copyright (c) 2017-2021 The antiT Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -117,8 +117,8 @@ QIcon PlatformStyle::SingleColorIcon(const QString& filename) const
 QIcon PlatformStyle::SingleColorIconOnOff(const QString& filenameOn, const QString& filenameOff) const
 {
     QIcon icon;
-    icon.addPixmap(QPixmap(filenameOn), QIcon::Normal, QIcon::On);
-    icon.addPixmap(QPixmap(filenameOff), QIcon::Normal, QIcon::Off);
+    icon.addPixmap(QPixmap::fromImage(ColorizeImage(filenameOn, QColor("#ed5963"))), QIcon::Normal, QIcon::On);
+    icon.addPixmap(QPixmap::fromImage(ColorizeImage(filenameOff, QColor("#c0c5ce"))), QIcon::Normal, QIcon::Off);
     return icon;
 }
 
@@ -161,53 +161,17 @@ QIcon PlatformStyle::TextColorIcon(const QIcon& icon) const
     return ColorizeIcon(icon, TextColor());
 }
 
-QColor PlatformStyle::TextColor() const
-{
-    if (darkModeEnabled)
-        return COLOR_TOOLBAR_SELECTED_TEXT_DARK_MODE;
+QColor PlatformStyle::TextColor() const { return QColor("#000000"); }
 
-    return textColor;
-}
+QColor PlatformStyle::ToolBarSelectedTextColor() const { return QColor("#489aba"); }
 
-QColor PlatformStyle::ToolBarSelectedTextColor() const
-{
-    if (darkModeEnabled)
-        return COLOR_TOOLBAR_SELECTED_TEXT_DARK_MODE;
+QColor PlatformStyle::ToolBarNotSelectedTextColor() const { return QColor("#c0c5ce"); }
 
-    return COLOR_TOOLBAR_SELECTED_TEXT;
-}
+QColor PlatformStyle::MainBackGroundColor() const { return QColor("#2b303b"); }
 
-QColor PlatformStyle::ToolBarNotSelectedTextColor() const
-{
-    if (darkModeEnabled)
-        return COLOR_TOOLBAR_NOT_SELECTED_TEXT_DARK_MODE;
+QColor PlatformStyle::TopWidgetBackGroundColor() const { return QColor("#2b303b"); }
 
-    return COLOR_TOOLBAR_NOT_SELECTED_TEXT;
-}
-
-QColor PlatformStyle::MainBackGroundColor() const
-{
-    if (darkModeEnabled)
-        return COLOR_BLACK;
-
-    return COLOR_BACKGROUND_LIGHT;
-}
-
-QColor PlatformStyle::TopWidgetBackGroundColor() const
-{
-    if (darkModeEnabled)
-        return COLOR_PRICING_WIDGET;
-
-    return COLOR_BACKGROUND_LIGHT;
-}
-
-QColor PlatformStyle::WidgetBackGroundColor() const
-{
-    if (darkModeEnabled)
-        return COLOR_WIDGET_BACKGROUND_DARK;
-
-    return COLOR_WHITE;
-}
+QColor PlatformStyle::WidgetBackGroundColor() const { return QColor("#c0c5ce"); }
 
 QColor PlatformStyle::SendEntriesBackGroundColor() const
 {
@@ -227,21 +191,9 @@ QColor PlatformStyle::ShadowColor() const
     return COLOR_SHADOW_LIGHT;
 }
 
-QColor PlatformStyle::LightBlueColor() const
-{
-    if (darkModeEnabled)
-        return COLOR_LIGHT_BLUE_DARK;
+QColor PlatformStyle::LightBlueColor() const { return QColor("#1c1f26"); }
 
-    return COLOR_LIGHT_BLUE;
-}
-
-QColor PlatformStyle::DarkBlueColor() const
-{
-    if (darkModeEnabled)
-        return COLOR_DARK_BLUE_DARK;
-
-    return COLOR_DARK_BLUE;
-}
+QColor PlatformStyle::DarkBlueColor() const { return QColor("#1c1f26"); }
 
 QColor PlatformStyle::LightOrangeColor() const
 {
@@ -285,4 +237,3 @@ const PlatformStyle *PlatformStyle::instantiate(const QString &platformId)
     }
     return 0;
 }
-

@@ -250,4 +250,3 @@ void MnemonicDialog3::on_acceptButton_clicked()
 
     Q_EMIT allCloseRequested();
 };
-
