@@ -1,4 +1,4 @@
-buildspecs
+git add src/chainparams.cppbuildspecs
 Jenkinsfile
 *.tar.gz
 
