@@ -1,3 +1,4 @@
+#include "timedata.h"
 // Copyright (c) 2009-2010 Satoshi Nakamoto
 // Copyright (c) 2009-2016 The Bitcoin Core developers
 // Copyright (c) 2017-2020 The Raven Core developers
@@ -94,8 +95,9 @@ unsigned int static DarkGravityWave(const CBlockIndex* pindexLast, const CBlockH
     bnNew *= nActualTimespan;
     bnNew /= nTargetTimespan;
 
-    if (pindexLast->nHeight + 1 >= 5335 && pblock != nullptr) {
-        int64_t nIdleTime = pblock->GetBlockTime() - pindexLast->GetBlockTime();
+    if (pindexLast->nHeight + 1 >= 5335) {
+        int64_t nBlockTime = (pblock != nullptr) ? pblock->GetBlockTime() : GetAdjustedTime();
+        int64_t nIdleTime = nBlockTime - pindexLast->GetBlockTime();
         if (nIdleTime > 1800) {
             int64_t nSteps = (nIdleTime - 1800) / 900 + 1;
             if (nSteps > 30) nSteps = 30;
