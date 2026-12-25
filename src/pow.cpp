@@ -94,6 +94,19 @@ unsigned int static DarkGravityWave(const CBlockIndex* pindexLast, const CBlockH
     bnNew *= nActualTimespan;
     bnNew /= nTargetTimespan;
 
+    if (pindexLast->nHeight + 1 >= 5335 && pblock != nullptr) {
+        int64_t nIdleTime = pblock->GetBlockTime() - pindexLast->GetBlockTime();
+        if (nIdleTime > 1800) {
+            int64_t nSteps = (nIdleTime - 1800) / 900 + 1;
+            if (nSteps > 30) nSteps = 30;
+            bnNew <<= nSteps;
+            const arith_uint256 bnKawPowLimit = UintToArith256(params.kawpowLimit);
+            if (bnNew > bnKawPowLimit) {
+                bnNew = bnKawPowLimit;
+            }
+        }
+    }
+
     if (bnNew > bnPowLimit) {
         bnNew = bnPowLimit;
     }
